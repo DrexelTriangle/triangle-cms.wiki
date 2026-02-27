@@ -32,9 +32,11 @@
     - sort_direction: string -- asc, desc
     - date_range: string
     - status: string -- draft, published, archived
-- `GET /v1/articles/{id}`
-- `POST /v1/articles`
-- `PUT /v1/articles/{id}`
+- `GET /v1/articles/{id}` get article object
+- `POST /v1/articles` append article object
+- `PUT /v1/articles/{id}` p
+- `PATCH /v1/articles/{id}`
+- `DELETE /v1/articles/{id}`
 
 ## Media
 TBD
