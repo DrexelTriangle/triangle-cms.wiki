@@ -16,3 +16,5 @@
 - `GET /articles/{id}`
 - `POST /articles`
 - `PUT /articles/{id}`
+
+## Media
