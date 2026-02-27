@@ -16,27 +16,29 @@
 
 - `GET /v1/authors/{id}/articles` returns a list of articles written by an author with optional params
   - Parameters
-    - `limit: int`
+    - `limit: int` -- limit the results to the top `n` articles
     - `section: string` -- news, opinion, sports, entertainment, comics
     - `sort_by: string` -- date
     - `sort_direction: string` -- asc, desc
-    - `date_range: string`
-    - `status: string` -- draft, published, archived
+    - `start_date: string`
+    - `end_date: string`
+    - `status: string` -- draft, published
 
 ## Articles
 - `GET /v1/articles` returns a list of articles with optional params
   - Parameters
-    - `limit: int`
-    - `section: string`
+    - `limit: int` -- limit the results to the top `n` articles
+    - `section: string` -- news, opinion, sports, entertainment, comics
     - `sort_by: string` -- date
     - `sort_direction: string` -- asc, desc
-    - `date_range: string`
-    - `status: string` -- draft, published, archived
+    - `start_date: string`
+    - `end_date: string`
+    - `status: string` -- draft, published
 - `GET /v1/articles/{id}` get article object
 - `POST /v1/articles` append article object
-- `PUT /v1/articles/{id}` p
-- `PATCH /v1/articles/{id}`
-- `DELETE /v1/articles/{id}`
+- `PUT /v1/articles/{id}` replace article object
+- `PATCH /v1/articles/{id}` update article object
+- `DELETE /v1/articles/{id}` delete article object
 
 ## Media
-TBD
+Coming soon
