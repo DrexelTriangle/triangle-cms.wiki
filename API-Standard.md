@@ -8,7 +8,7 @@
     - `sort_by: string` -- name
     - `sort_direction: string` -- asc, desc (alphabetic)
     - `article_id: int` -- search for an author by an article that they've written
-- `POST /v1/authors` append new author object
+- `POST /v1/authors` create new author object
 
 - `GET /v1/authors/{id}` returns a specific author
 - `PUT /v1/authors/{id}` replace author object
@@ -37,7 +37,7 @@
     - `author_id: int` -- filter by author
     - `status: string` -- draft, published
 - `GET /v1/articles/{id}` get article object
-- `POST /v1/articles` append article object
+- `POST /v1/articles` create article object
 - `PUT /v1/articles/{id}` replace article object
 - `PATCH /v1/articles/{id}` update article object
 - `DELETE /v1/articles/{id}` delete article object
