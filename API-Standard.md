@@ -29,6 +29,7 @@
     - `section: string` -- (maps to subsection in DB)
     - `sort_by: string` -- mod_date, pub_date, title
     - `sort_direction: string` -- asc, desc
+    - `author_id: int` -- filter by author
     - `status: string` -- draft, published
 - `GET /v1/articles/{id}` get article object
 - `POST /v1/articles` append article object
