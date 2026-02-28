@@ -21,7 +21,7 @@
     - `offset: int`
     - `section: string` -- filter by section (includes all subsections)
     - `subsection: string` -- filter by subsection (takes precedence over section)
-    - `sort_by: string` -- mod_date, pub_date, title
+    - `sort_by: string` -- updated_at, published_at, title
     - `sort_direction: string` -- asc, desc
     - `status: string` -- draft, published
 
@@ -32,7 +32,7 @@
     - `offset: int`
     - `section: string` -- filter by section (includes all subsections)
     - `subsection: string` -- filter by subsection (takes precedence over section)
-    - `sort_by: string` -- mod_date, pub_date, title
+    - `sort_by: string` -- updated_at, published_at, title
     - `sort_direction: string` -- asc, desc
     - `author_id: int` -- filter by author
     - `status: string` -- draft, published
