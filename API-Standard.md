@@ -1,7 +1,7 @@
 # V1 Endpoints
 
 ## Authors
-- `GET /v1/authors` returns list of all authors
+- `GET /v1/authors` returns a paginated list of all authors
   - Parameters
     - `limit: int` -- limits the results to the top `n` authors
     - `offset: int`
@@ -15,7 +15,7 @@
 - `PATCH /v1/authors/{id}` update author object
 - `DELETE /v1/authors/{id}` delete author object
 
-- `GET /v1/authors/{id}/articles` returns a list of articles written by an author with optional params
+- `GET /v1/authors/{id}/articles` returns a paginated list of articles written by an author with optional params
   - Parameters
     - `limit: int` -- limit the results to the top `n` articles
     - `offset: int`
@@ -26,7 +26,7 @@
     - `status: string` -- draft, published
 
 ## Articles
-- `GET /v1/articles` returns a list of articles with optional params
+- `GET /v1/articles` returns a paginated list of articles with optional params
   - Parameters
     - `limit: int` -- limit the results to the top `n` articles
     - `offset: int`
