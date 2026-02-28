@@ -18,7 +18,7 @@
   - Parameters
     - `limit: int` -- limit the results to the top `n` articles
     - `section: string` (maps to subsection in DB)
-    - `sort_by: string` -- mod_date, pub_date, title, tags
+    - `sort_by: string` -- mod_date, pub_date, title
     - `sort_direction: string` -- asc, desc
     - `status: string` -- draft, published
 
@@ -27,7 +27,7 @@
   - Parameters
     - `limit: int` -- limit the results to the top `n` articles
     - `section: string` -- (maps to subsection in DB)
-    - `sort_by: string` -- mod_date, pub_date, title, tags
+    - `sort_by: string` -- mod_date, pub_date, title
     - `sort_direction: string` -- asc, desc
     - `status: string` -- draft, published
 - `GET /v1/articles/{id}` get article object
