@@ -4,6 +4,7 @@
 - `GET /v1/authors` returns list of all authors
   - Parameters
     - `limit: int` -- limits the results to the top `n` authors
+    - `offset: int`
     - `sort_by: string` -- name
     - `sort_direction: string` -- asc, desc (alphabetic)
     - `article_id: int` -- search for an author by an article that they've written
@@ -17,7 +18,9 @@
 - `GET /v1/authors/{id}/articles` returns a list of articles written by an author with optional params
   - Parameters
     - `limit: int` -- limit the results to the top `n` articles
-    - `section: string` (maps to subsection in DB)
+    - `offset: int`
+    - `section: string` -- filter by section (includes all subsections)
+    - `subsection: string` -- filter by subsection (takes precedence over section)
     - `sort_by: string` -- mod_date, pub_date, title
     - `sort_direction: string` -- asc, desc
     - `status: string` -- draft, published
@@ -26,7 +29,9 @@
 - `GET /v1/articles` returns a list of articles with optional params
   - Parameters
     - `limit: int` -- limit the results to the top `n` articles
-    - `section: string` -- (maps to subsection in DB)
+    - `offset: int`
+    - `section: string` -- filter by section (includes all subsections)
+    - `subsection: string` -- filter by subsection (takes precedence over section)
     - `sort_by: string` -- mod_date, pub_date, title
     - `sort_direction: string` -- asc, desc
     - `author_id: int` -- filter by author
