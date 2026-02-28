@@ -37,4 +37,6 @@
 - `DELETE /v1/articles/{id}` delete article object
 
 ## Media
-Coming soon
+Ignore this for now
+
+## Homepage
