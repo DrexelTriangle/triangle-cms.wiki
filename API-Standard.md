@@ -3,10 +3,10 @@
 ## Authors
 - `GET /v1/authors` returns list of all authors
   - Parameters
-    - `limit: int`
-    - `sort_by: string` -- date
-    - `sort_direction: string` -- asc, desc
-    - `article_id: int`
+    - `limit: int` -- limits the results to the top `n` authors
+    - `sort_by: string` -- name
+    - `sort_direction: string` -- asc, desc (alphabetic)
+    - `article_id: int` -- search for an author by an article that they've written
 - `POST /v1/authors` append new author object
 
 - `GET /v1/authors/{id}` returns a specific author
@@ -18,10 +18,8 @@
   - Parameters
     - `limit: int` -- limit the results to the top `n` articles
     - `section: string` (maps to subsection in DB)
-    - `sort_by: string` -- date
+    - `sort_by: string` -- mod_date, pub_date, title, tags
     - `sort_direction: string` -- asc, desc
-    - `start_date: string`
-    - `end_date: string`
     - `status: string` -- draft, published
 
 ## Articles
@@ -29,10 +27,8 @@
   - Parameters
     - `limit: int` -- limit the results to the top `n` articles
     - `section: string` -- (maps to subsection in DB)
-    - `sort_by: string` -- date
+    - `sort_by: string` -- mod_date, pub_date, title, tags
     - `sort_direction: string` -- asc, desc
-    - `start_date: string`
-    - `end_date: string`
     - `status: string` -- draft, published
 - `GET /v1/articles/{id}` get article object
 - `POST /v1/articles` append article object
