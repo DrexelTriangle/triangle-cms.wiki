@@ -1,48 +1,123 @@
 # V1 Endpoints
 
 ## Authors
-- `GET /v1/authors` returns a paginated list of all authors
-  - Parameters
-    - `limit: int` -- limits the results to the top `n` authors
-    - `offset: int`
-    - `sort_by: string` -- name
-    - `sort_direction: string` -- asc, desc (alphabetic)
-    - `article_id: int` -- search for an author by an article that they've written
-- `POST /v1/authors` create new author object
 
-- `GET /v1/authors/{id}` returns a specific author
-- `PUT /v1/authors/{id}` replace author object
-- `PATCH /v1/authors/{id}` update author object
-- `DELETE /v1/authors/{id}` delete author object
-
-- `GET /v1/authors/{id}/articles` returns a paginated list of articles written by an author with optional params
-  - Parameters
-    - `limit: int` -- limit the results to the top `n` articles
+- `GET /v1/authors` returns a paginated list of authors
+  - Query params
+    - `limit: int`
     - `offset: int`
-    - `section: string` -- filter by section (includes all subsections)
-    - `subsection: string` -- filter by subsection (takes precedence over section)
-    - `sort_by: string` -- updated_at, published_at, title
-    - `sort_direction: string` -- asc, desc
-    - `status: string` -- draft, published
+    - `sort_by: string` — one of `display_name`, `created_at`, `updated_at`
+    - `sort_direction: string` — `asc`, `desc`
+    - `article_id: int` — filter authors linked to an article
+  - Response item shape (`Author`)
+    - `id: int`
+    - `display_name: string`
+    - `first_name?: string`
+    - `last_name?: string`
+    - `email?: string`
+    - `created_at?: datetime`
+    - `updated_at?: datetime`
+
+- `POST /v1/authors` create author
+  - Body (`AuthorInput`)
+    - `display_name: string` (required)
+    - `first_name?: string`
+    - `last_name?: string`
+    - `email?: string`
+
+- `GET /v1/authors/{id}` get author by id
+- `PUT /v1/authors/{id}` replace author
+  - Body: same as `AuthorInput`
+- `PATCH /v1/authors/{id}` partial update author
+  - Body (`AuthorPatch`)
+    - `display_name?: string`
+    - `first_name?: string`
+    - `last_name?: string`
+    - `email?: string`
+- `DELETE /v1/authors/{id}` delete author
+
+- `GET /v1/authors/{id}/articles` returns paginated articles by author
+  - Query params
+    - `limit: int`
+    - `offset: int`
+    - `categories: string[]` (filter by categories)
+    - `sort_by: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
+    - `sort_direction: string` — `asc`, `desc`
+    - `status: string` — `draft`, `published`
+  - Response item shape: `ArticleOverview`
+
+---
 
 ## Articles
-- `GET /v1/articles` returns a paginated list of articles with optional params
-  - Parameters
-    - `limit: int` -- limit the results to the top `n` articles
+
+- `GET /v1/articles` returns a paginated list of articles
+  - Query params
+    - `limit: int`
     - `offset: int`
-    - `section: string` -- filter by section (includes all subsections)
-    - `subsection: string` -- filter by subsection (takes precedence over section)
-    - `sort_by: string` -- updated_at, published_at, title
-    - `sort_direction: string` -- asc, desc
-    - `author_id: int` -- filter by author
-    - `status: string` -- draft, published
-- `GET /v1/articles/{id}` get article object
-- `POST /v1/articles` create article object
-- `PUT /v1/articles/{id}` replace article object
-- `PATCH /v1/articles/{id}` update article object
-- `DELETE /v1/articles/{id}` delete article object
+    - `categories: string[]`
+    - `sort_by: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
+    - `sort_direction: string` — `asc`, `desc`
+    - `author_id: int`
+    - `status: string` — `draft`, `published`
+  - Response item shape (`ArticleOverview`)
+    - `id: int`
+    - `title: string`
+    - `authors: AuthorOverview[]`
+    - `published_at?: datetime`
+    - `categories: string[]`
+    - `excerpt: string`
+    - `slug: string`
+    - `status: "draft" | "published"`
+    - `photo_url: string`
+    - `is_featured: bool`
+
+- `GET /v1/articles/{id}` get full article
+  - Response shape (`Article`)
+    - `id: int`
+    - `title: string`
+    - `authors: AuthorOverview[]` (public-safe)
+    - `content: string`
+    - `categories: string[]`
+    - `excerpt: string`
+    - `slug: string`
+    - `photo_url: string`
+    - `is_featured: bool`
+    - `status: "draft" | "published"`
+    - `created_at?: datetime`
+    - `published_at?: datetime`
+
+- `POST /v1/articles` create article
+  - Body (`ArticleInput`)
+    - `title: string`
+    - `authors: int[]` (author IDs)
+    - `content: string`
+    - `categories: string[]`
+    - `photo_url: string`
+    - `is_featured: bool`
+    - `status: "draft" | "published"`
+
+- `PUT /v1/articles/{id}` replace article
+  - Body: same as `ArticleInput`
+
+- `PATCH /v1/articles/{id}` partial update article
+  - Body (`ArticlePatch`)
+    - `title?: string`
+    - `authors?: int[]` (author IDs)
+    - `content?: string`
+    - `categories?: string[]`
+    - `excerpt?: string`
+    - `photo_url?: string`
+    - `is_featured?: bool`
+    - `status?: "draft" | "published"`
+
+- `DELETE /v1/articles/{id}` delete article
+
+---
 
 ## Media
-Ignore this for now
+
+Ignore for now.
 
 ## Homepage
+
+Unchanged / TBD.
