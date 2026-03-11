@@ -42,11 +42,11 @@
     }
   ],
   "published_at": "2026-03-11T18:25:43Z",
-  "categories": ["engineering", "product"],
+  "categories": ["news", "politics"],
   "excerpt": "Short summary text",
   "slug": "new-cms-launch",
   "status": "published",
-  "photo_url": "https://cdn.example.com/image.jpg",
+  "photo_url": "https://www.thetriangle.org/proxy/wp-content/uploads/2026/02/example.jpg",
   "is_featured": true
 }
 ```
@@ -66,10 +66,10 @@
     }
   ],
   "content": "Full article body...",
-  "categories": ["engineering", "product"],
+  "categories": ["news", "politics"],
   "excerpt": "Short summary text",
   "slug": "new-cms-launch",
-  "photo_url": "https://cdn.example.com/image.jpg",
+  "photo_url": "https://www.thetriangle.org/proxy/wp-content/uploads/2026/02/example.jpg",
   "is_featured": true,
   "status": "published",
   "created_at": "2026-03-11T18:25:43Z",
