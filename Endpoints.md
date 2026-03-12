@@ -1,56 +1,67 @@
 # V1 Endpoints
 
+## Conventions
+
+- Pagination applies to all list endpoints unless noted:
+  - Query: `limit`, `offset`
+  - Response: `items`, `limit`, `offset`, `total`, `has_more`
+- Taxonomy slugs must match [Site Taxonomy](Site-Taxonomy).
+- Invalid `section_slug` or `subsection_slug` returns `400 Bad Request`.
+
+## Homepage
+
+- `GET /v1/homepage` returns homepage buckets.
+  - Query params
+    - `date: string` (optional, ISO date; defaults to today)
+  - Sorting rule for all buckets:
+    - primary: `published_at DESC`
+    - secondary: `is_featured DESC`
+  - Bucket sizing:
+    - `new`: 13 stories
+    - `developing_stories`: 5 stories
+    - `columns`: 5 stories (parent section = `columns`)
+    - `major_sections`: each section gets 5 stories
+
 ## Authors
 
-- `GET /v1/authors` returns a paginated list of authors
+- `GET /v1/authors` returns paginated authors
   - Query params
     - `limit: int`
     - `offset: int`
     - `sort_by: string` — one of `display_name`, `created_at`, `updated_at`
     - `sort_direction: string` — `asc`, `desc`
-    - `article_id: int` — filter authors linked to an article
-  - Response item shape (`Author`)
-    - `id: int`
-    - `display_name: string`
-    - `first_name?: string`
-    - `last_name?: string`
-    - `email?: string`
-    - `created_at?: datetime`
-    - `updated_at?: datetime`
+    - `article_id: int` — optional author filter by article
 
 - `POST /v1/authors` create author
   - Body (`AuthorInput`)
-    - `display_name: string` (required)
+    - `display_name: string`
     - `first_name?: string`
     - `last_name?: string`
     - `email?: string`
 
 - `GET /v1/authors/{id}` get author by id
 - `PUT /v1/authors/{id}` replace author
-  - Body: same as `AuthorInput`
 - `PATCH /v1/authors/{id}` partial update author
-  - Body (`AuthorPatch`)
-    - `display_name?: string`
-    - `first_name?: string`
-    - `last_name?: string`
-    - `email?: string`
 - `DELETE /v1/authors/{id}` delete author
 
-- `GET /v1/authors/{id}/articles` returns paginated articles by author
+- `GET /v1/authors/{id}/articles` paginated articles by author
   - Query params
     - `limit: int`
     - `offset: int`
-    - `categories: string[]` (filter by categories)
+    - `categories: string[]`
     - `sort_by: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
     - `sort_direction: string` — `asc`, `desc`
     - `status: string` — `draft`, `published`
-  - Response item shape: `ArticleOverview`
 
----
+- `GET /v1/authors/{id}/profile-feed` author profile payload
+  - Returns:
+    - author name block
+    - paginated article cards with:
+      - `headline`, `byline`, `date`, `excerpt`, `photo`, `slug`, `category`
 
 ## Articles
 
-- `GET /v1/articles` returns a paginated list of articles
+- `GET /v1/articles` returns paginated articles
   - Query params
     - `limit: int`
     - `offset: int`
@@ -59,65 +70,59 @@
     - `sort_direction: string` — `asc`, `desc`
     - `author_id: int`
     - `status: string` — `draft`, `published`
-  - Response item shape (`ArticleOverview`)
-    - `id: int`
-    - `title: string`
-    - `authors: AuthorOverview[]`
-    - `published_at?: datetime`
-    - `categories: string[]`
-    - `excerpt: string`
-    - `slug: string`
-    - `status: "draft" | "published"`
-    - `photo_url: string`
-    - `is_featured: bool`
 
-- `GET /v1/articles/{id}` get full article
-  - Response shape (`Article`)
-    - `id: int`
-    - `title: string`
-    - `authors: AuthorOverview[]` (public-safe)
-    - `content: string`
-    - `categories: string[]`
-    - `excerpt: string`
-    - `slug: string`
-    - `photo_url: string`
-    - `is_featured: bool`
-    - `status: "draft" | "published"`
-    - `created_at?: datetime`
-    - `published_at?: datetime`
-
+- `GET /v1/articles/{id}` get article object
 - `POST /v1/articles` create article
-  - Body (`ArticleInput`)
-    - `title: string`
-    - `authors: int[]` (author IDs)
-    - `content: string`
-    - `categories: string[]`
-    - `photo_url: string`
-    - `is_featured: bool`
-    - `status: "draft" | "published"`
-
 - `PUT /v1/articles/{id}` replace article
-  - Body: same as `ArticleInput`
-
-- `PATCH /v1/articles/{id}` partial update article
-  - Body (`ArticlePatch`)
-    - `title?: string`
-    - `authors?: int[]` (author IDs)
-    - `content?: string`
-    - `categories?: string[]`
-    - `excerpt?: string`
-    - `photo_url?: string`
-    - `is_featured?: bool`
-    - `status?: "draft" | "published"`
-
+- `PATCH /v1/articles/{id}` update article
 - `DELETE /v1/articles/{id}` delete article
 
----
+## Sections / Subsections
+
+- Allowed `section_slug` values:
+  - `news`, `sports`, `opinion`, `columns`, `entertainment`, `comics-puzzles`
+- Allowed `subsection_slug` values:
+  - `academic-transformation`, `politics`, `transit`, `crime-policy-violations`
+  - `mens-basketball`, `womens-basketball`, `big-5`, `philly-sports`, `field-hockey`, `mens-soccer`, `womens-soccer`
+  - `science-tech`, `from-the-editor`
+  - `the-love-triangle`, `tri-this-sweet-treat`
+  - `movies`, `music`, `happening-in-philly`, `cooking`, `books`, `gaming`, `listicles`
+  - `political-cartoons`, `crossword`, `sudoku`
+
+- `GET /v1/sections/{section_slug}/articles` paginated section feed
+  - Includes articles from all subsections under the section.
+  - Query params
+    - `limit: int`
+    - `offset: int`
+    - `author_id?: int`
+    - `status?: string` — `draft`, `published`
+    - `sort_by?: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
+    - `sort_direction?: string` — `asc`, `desc`
+
+- `GET /v1/subsections/{subsection_slug}/articles` paginated subsection feed
+  - Query params
+    - `limit: int`
+    - `offset: int`
+    - `author_id?: int`
+    - `status?: string` — `draft`, `published`
+    - `sort_by?: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
+    - `sort_direction?: string` — `asc`, `desc`
 
 ## Media
 
-Ignore for now.
+- `GET /v1/media` paginated media list
+- `POST /v1/media` create media metadata
+- `GET /v1/media/{id}` get media
+- `PUT /v1/media/{id}` replace media metadata
+- `PATCH /v1/media/{id}` patch media metadata
+- `DELETE /v1/media/{id}` delete media
 
-## Homepage
-
-Unchanged / TBD.
+- `GET /v1/media/gallery` frontend gallery endpoint
+  - Query params
+    - `limit: int`
+    - `offset: int`
+    - `query?: string`
+    - `mime_type?: string`
+    - `sort_by?: string` — one of `file_name`, `created_at`, `updated_at`, `size_bytes`
+    - `sort_direction?: string` — `asc`, `desc`
+  - Returns lightweight gallery cards optimized for UI grids.
