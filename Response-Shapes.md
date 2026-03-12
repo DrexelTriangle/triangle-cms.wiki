@@ -54,6 +54,39 @@
 }
 ```
 
+### `MediaOverview`
+
+```json
+{
+  "id": 201,
+  "file_name": "hero-banner.jpg",
+  "url": "https://cdn.example.com/media/hero-banner.jpg",
+  "mime_type": "image/jpeg",
+  "size_bytes": 482193,
+  "width": 1920,
+  "height": 1080,
+  "alt_text": "Homepage hero banner"
+}
+```
+
+### `Media`
+
+```json
+{
+  "id": 201,
+  "file_name": "hero-banner.jpg",
+  "url": "https://cdn.example.com/media/hero-banner.jpg",
+  "mime_type": "image/jpeg",
+  "size_bytes": 482193,
+  "width": 1920,
+  "height": 1080,
+  "alt_text": "Homepage hero banner",
+  "caption": "Spring launch campaign",
+  "created_at": "2026-03-11T18:25:43Z",
+  "updated_at": "2026-03-11T18:25:43Z"
+}
+```
+
 ## Homepage
 
 ### `GET /v1/homepage`
@@ -189,6 +222,10 @@
 ### `GET /v1/media`
 
 `PaginatedResponse<MediaOverview>`
+
+### `GET /v1/media/{id}`
+
+`Media`
 
 ### `GET /v1/media/gallery`
 

@@ -110,12 +110,41 @@
 
 ## Media
 
-- `GET /v1/media` paginated media list
-- `POST /v1/media` create media metadata
-- `GET /v1/media/{id}` get media
+- `GET /v1/media` returns a paginated list of media assets
+  - Query params
+    - `limit: int`
+    - `offset: int`
+    - `query: string` (search by filename)
+    - `mime_type: string` (example: `image/jpeg`)
+    - `sort_by: string` — one of `file_name`, `created_at`, `updated_at`, `size_bytes`
+    - `sort_direction: string` — `asc`, `desc`
+  - Response item shape: `MediaOverview`
+
+- `POST /v1/media` create media metadata record
+  - Body (`MediaInput`)
+    - `file_name: string`
+    - `url: string`
+    - `mime_type: string`
+    - `alt_text?: string`
+    - `caption?: string`
+  - Response shape: `Media`
+
+- `GET /v1/media/{id}` get media asset
+  - Response shape: `Media`
+
 - `PUT /v1/media/{id}` replace media metadata
-- `PATCH /v1/media/{id}` patch media metadata
-- `DELETE /v1/media/{id}` delete media
+  - Body: same as `MediaInput`
+  - Response shape: `Media`
+
+- `PATCH /v1/media/{id}` partial update media metadata
+  - Body (`MediaPatch`)
+    - `file_name?: string`
+    - `alt_text?: string`
+    - `caption?: string`
+  - Response shape: `Media`
+
+- `DELETE /v1/media/{id}` delete media asset
+  - Response: `204 No Content`
 
 - `GET /v1/media/gallery` frontend gallery endpoint
   - Query params
