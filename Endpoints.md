@@ -11,8 +11,6 @@
 ## Homepage
 
 - `GET /v1/homepage` returns homepage buckets.
-  - Query params
-    - `date: string` (optional, ISO date; defaults to today)
   - Sorting rule for all buckets:
     - primary: `published_at DESC`
     - secondary: `is_featured DESC`
@@ -52,12 +50,6 @@
     - `sort_by: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
     - `sort_direction: string` — `asc`, `desc`
     - `status: string` — `draft`, `published`
-
-- `GET /v1/authors/{id}/profile-feed` author profile payload
-  - Returns:
-    - author name block
-    - paginated article cards with:
-      - `headline`, `byline`, `date`, `excerpt`, `photo`, `slug`, `category`
 
 ## Articles
 
@@ -154,4 +146,4 @@
     - `mime_type?: string`
     - `sort_by?: string` — one of `file_name`, `created_at`, `updated_at`, `size_bytes`
     - `sort_direction?: string` — `asc`, `desc`
-  - Returns lightweight gallery cards optimized for UI grids.
+  - Returns lightweight gallery cards (shape aligned to `MediaOverview`) optimized for UI grids.

@@ -2,7 +2,7 @@
 
 ## Shared
 
-### `PaginatedResponse<T>`
+### Pagination Fields (for list responses)
 
 ```json
 {
@@ -25,18 +25,27 @@
 }
 ```
 
-### `ArticleCard`
+### `ArticleOverview`
 
 ```json
 {
   "id": 456,
-  "headline": "New CMS Launch",
-  "byline": "Jane Doe",
-  "date": "2026-03-11T18:25:43Z",
+  "title": "New CMS Launch",
+  "authors": [
+    {
+      "id": 123,
+      "display_name": "Jane Doe",
+      "first_name": "Jane",
+      "last_name": "Doe"
+    }
+  ],
+  "published_at": "2026-03-11T18:25:43Z",
+  "categories": ["engineering"],
   "excerpt": "Short summary text",
-  "photo": "https://cdn.example.com/image.jpg",
+  "photo_url": "https://cdn.example.com/image.jpg",
   "slug": "new-cms-launch",
-  "category": "engineering"
+  "status": "published",
+  "is_featured": false
 }
 ```
 
@@ -47,10 +56,11 @@
   "id": 201,
   "file_name": "hero-banner.jpg",
   "url": "https://cdn.example.com/media/hero-banner.jpg",
+  "mime_type": "image/jpeg",
+  "size_bytes": 482193,
   "alt_text": "Homepage hero banner",
   "width": 1920,
-  "height": 1080,
-  "mime_type": "image/jpeg"
+  "height": 1080
 }
 ```
 
@@ -106,16 +116,26 @@
 }
 ```
 
-- `new`: `ArticleCard[]` (13 max)
-- `developing_stories`: `ArticleCard[]` (5 max)
-- `columns`: `ArticleCard[]` (5 max)
-- `major_sections[].items`: `ArticleCard[]` (5 max each)
+- `new`: `ArticleOverview[]` (13 max)
+- `developing_stories`: `ArticleOverview[]` (5 max)
+- `columns`: `ArticleOverview[]` (5 max)
+- `major_sections[].items`: `ArticleOverview[]` (5 max each)
 
 ## Authors
 
 ### `GET /v1/authors`
 
-`PaginatedResponse<Author>`
+```json
+{
+  "items": [],
+  "limit": 20,
+  "offset": 0,
+  "total": 143,
+  "has_more": true
+}
+```
+
+- `items`: `Author[]`
 
 ### `GET /v1/authors/{id}`
 
@@ -133,42 +153,33 @@
 
 ### `GET /v1/authors/{id}/articles`
 
-`PaginatedResponse<ArticleOverview>`
-
-### `GET /v1/authors/{id}/profile-feed`
-
 ```json
 {
-  "author": {
-    "id": 123,
-    "name": "Jane Doe"
-  },
-  "articles": {
-    "items": [
-      {
-        "id": 456,
-        "headline": "New CMS Launch",
-        "byline": "Jane Doe",
-        "date": "2026-03-11T18:25:43Z",
-        "excerpt": "Short summary text",
-        "photo": "https://cdn.example.com/image.jpg",
-        "slug": "new-cms-launch",
-        "category": "engineering"
-      }
-    ],
-    "limit": 20,
-    "offset": 0,
-    "total": 55,
-    "has_more": true
-  }
+  "items": [],
+  "limit": 20,
+  "offset": 0,
+  "total": 55,
+  "has_more": true
 }
 ```
+
+- `items`: `ArticleOverview[]`
 
 ## Articles
 
 ### `GET /v1/articles`
 
-`PaginatedResponse<ArticleOverview>`
+```json
+{
+  "items": [],
+  "limit": 20,
+  "offset": 0,
+  "total": 85,
+  "has_more": true
+}
+```
+
+- `items`: `ArticleOverview[]`
 
 ### `GET /v1/sections/{section_slug}/articles`
 
@@ -221,7 +232,17 @@
 
 ### `GET /v1/media`
 
-`PaginatedResponse<MediaOverview>`
+```json
+{
+  "items": [],
+  "limit": 20,
+  "offset": 0,
+  "total": 812,
+  "has_more": true
+}
+```
+
+- `items`: `MediaOverview[]`
 
 ### `GET /v1/media/{id}`
 
