@@ -47,7 +47,7 @@
     - `limit: int`
     - `offset: int`
     - `categories: string[]`
-    - `sort_by: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
+    - `sort_by: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`, `comment_status`
     - `sort_direction: string` — `asc`, `desc`
     - `status: string` — `draft`, `published`
 
@@ -58,15 +58,28 @@
     - `limit: int`
     - `offset: int`
     - `categories: string[]`
-    - `sort_by: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
+    - `sort_by: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`, `comment_status`
     - `sort_direction: string` — `asc`, `desc`
     - `author_id: int`
     - `status: string` — `draft`, `published`
 
 - `GET /v1/articles/{id}` get article object
 - `POST /v1/articles` create article
+  - Body (`ArticleInput`)
+    - `title: string`
+    - `content: string`
+    - `categories: string[]`
+    - `photo_url: string`
+    - `is_featured: bool`
+    - `status: string` — `draft`, `published`
+    - `comment_status?: string` — comment system state (for example `open`, `closed`)
 - `PUT /v1/articles/{id}` replace article
+  - Body (`Article`)
+    - includes both `status` and `comment_status` as separate fields
 - `PATCH /v1/articles/{id}` update article
+  - Body (`ArticlePatch`)
+    - `status?: string` — `draft` or `published` (publishing state)
+    - `comment_status?: string` — comment system state (for example `open`, `closed`)
 - `DELETE /v1/articles/{id}` delete article
 
 ## Sections / Subsections
@@ -88,7 +101,7 @@
     - `offset: int`
     - `author_id?: int`
     - `status?: string` — `draft`, `published`
-    - `sort_by?: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
+    - `sort_by?: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`, `comment_status`
     - `sort_direction?: string` — `asc`, `desc`
 
 - `GET /v1/subsections/{subsection_slug}/articles` paginated subsection feed
@@ -97,7 +110,7 @@
     - `offset: int`
     - `author_id?: int`
     - `status?: string` — `draft`, `published`
-    - `sort_by?: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`
+    - `sort_by?: string` — one of `title`, `slug`, `created_at`, `published_at`, `status`, `comment_status`
     - `sort_direction?: string` — `asc`, `desc`
 
 ## Media

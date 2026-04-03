@@ -19,9 +19,7 @@
 ```json
 {
   "id": 123,
-  "display_name": "Jane Doe",
-  "first_name": "Jane",
-  "last_name": "Doe"
+  "display_name": "Jane Doe"
 }
 ```
 
@@ -34,9 +32,7 @@
   "authors": [
     {
       "id": 123,
-      "display_name": "Jane Doe",
-      "first_name": "Jane",
-      "last_name": "Doe"
+      "display_name": "Jane Doe"
     }
   ],
   "published_at": "2026-03-11T18:25:43Z",
@@ -45,9 +41,13 @@
   "photo_url": "https://cdn.example.com/image.jpg",
   "slug": "new-cms-launch",
   "status": "published",
+  "comment_status": "open",
   "is_featured": false
 }
 ```
+
+- `status`: publishing state (`draft` or `published`)
+- `comment_status`: comment system state (for example `open` or `closed`)
 
 ### `GalleryItem`
 
