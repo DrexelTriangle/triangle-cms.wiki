@@ -35,7 +35,7 @@
       "display_name": "Jane Doe"
     }
   ],
-  "published_at": "2026-03-11T18:25:43Z",
+  "published_date": "2026-03-11T18:25:43Z",
   "categories": ["engineering"],
   "excerpt": "Short summary text",
   "photo_url": "https://cdn.example.com/image.jpg",
