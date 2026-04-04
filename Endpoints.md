@@ -7,6 +7,7 @@
   - Response: `items`, `limit`, `offset`, `total`, `has_more`
 - Taxonomy slugs must match [Site Taxonomy](Site-Taxonomy).
 - Invalid `section_slug` or `subsection_slug` returns `400 Bad Request`.
+- Author API paths are slug-first (`/v1/authors/{slug}`); numeric author IDs are internal.
 
 ## Homepage
 
@@ -33,16 +34,17 @@
 - `POST /v1/authors` create author
   - Body (`AuthorInput`)
     - `display_name: string`
+    - `slug?: string`
     - `first_name?: string`
     - `last_name?: string`
     - `email?: string`
 
-- `GET /v1/authors/{id}` get author by id
-- `PUT /v1/authors/{id}` replace author
-- `PATCH /v1/authors/{id}` partial update author
-- `DELETE /v1/authors/{id}` delete author
+- `GET /v1/authors/{slug}` get author by slug
+- `PUT /v1/authors/{slug}` replace author
+- `PATCH /v1/authors/{slug}` partial update author
+- `DELETE /v1/authors/{slug}` delete author
 
-- `GET /v1/authors/{id}/articles` paginated articles by author
+- `GET /v1/authors/{slug}/articles` articles by author (`ArticleOverview[]`)
   - Query params
     - `limit: int`
     - `offset: int`
@@ -55,19 +57,35 @@
 
 ## Articles
 
-- `GET /v1/articles` returns paginated articles
+- `GET /v1/articles` returns articles (`ArticleOverview[]`)
   - Query params
     - `limit: int`
     - `offset: int`
     - `categories: string[]`
     - `sort_by: string` — one of `title`, `slug`, `creation_date`, `published_date`, `status`, `comment_status`
     - `sort_direction: string` — `asc`, `desc`
-    - `author_id: int`
+    - `author_slug: string`
     - `status: string` — `draft`, `published`
     - `published_date?: string` — RFC3339 lower bound filter
     - `creation_date?: string` — RFC3339 lower bound filter
 
+- `GET /v1/search` returns article search results (legacy frontend-compatible list)
+  - Query params
+    - `q: string` — search term matched against article `title`, `text` (body), and `tags` using SQL `LIKE`
+    - `limit?: int` — defaults to `20`
+    - `offset?: int` — defaults to `0`
+  - Notes
+    - returns only published articles (`pub_date IS NOT NULL`)
+    - response items follow the legacy card shape (`featured_image`, `authors[].name`)
+
 - `GET /v1/articles/{slug}` get article object by slug
+  - Returns a legacy frontend-compatible shape (not the same as `ArticleOverview`):
+    - `featured_image` instead of `photo_url`
+    - `authors` as `{ id, name, slug }[]`
+    - `categories` as `{ name, slug }[]` (from WETL article `categories`)
+    - `seo.tags` as `{ name, slug }[]` (from WETL article `tags`)
+    - includes `related` (currently an empty array)
+    - `published_date` is omitted when the article is a draft
 - `POST /v1/articles` create article
   - Body (`ArticleInput`)
     - `title: string`
@@ -98,23 +116,23 @@
   - `movies`, `music`, `happening-in-philly`, `cooking`, `books`, `gaming`, `listicles`
   - `political-cartoons`, `crossword`, `sudoku`
 
-- `GET /v1/sections/{section_slug}/articles` paginated section feed
+- `GET /v1/sections/{section_slug}/articles` section feed (`ArticleOverview[]`)
   - Includes articles from all subsections under the section.
   - Query params
     - `limit: int`
     - `offset: int`
-    - `author_id?: int`
+    - `author_slug?: string`
     - `status?: string` — `draft`, `published`
     - `published_date?: string` — RFC3339 lower bound filter
     - `creation_date?: string` — RFC3339 lower bound filter
     - `sort_by?: string` — one of `title`, `slug`, `creation_date`, `published_date`, `status`, `comment_status`
     - `sort_direction?: string` — `asc`, `desc`
 
-- `GET /v1/subsections/{subsection_slug}/articles` paginated subsection feed
+- `GET /v1/subsections/{subsection_slug}/articles` subsection feed (`ArticleOverview[]`)
   - Query params
     - `limit: int`
     - `offset: int`
-    - `author_id?: int`
+    - `author_slug?: string`
     - `status?: string` — `draft`, `published`
     - `published_date?: string` — RFC3339 lower bound filter
     - `creation_date?: string` — RFC3339 lower bound filter

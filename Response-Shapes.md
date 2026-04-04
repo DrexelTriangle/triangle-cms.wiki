@@ -19,6 +19,7 @@
 ```json
 {
   "id": 123,
+  "slug": "jane-doe",
   "display_name": "Jane Doe"
 }
 ```
@@ -32,6 +33,7 @@
   "authors": [
     {
       "id": 123,
+      "slug": "jane-doe",
       "display_name": "Jane Doe"
     }
   ],
@@ -123,6 +125,8 @@
 
 ## Authors
 
+- `slug` is the public author identifier for route lookups.
+
 ### `GET /v1/authors`
 
 ```json
@@ -137,11 +141,12 @@
 
 - `items`: `Author[]`
 
-### `GET /v1/authors/{id}`
+### `GET /v1/authors/{slug}`
 
 ```json
 {
   "id": 123,
+  "slug": "jane-doe",
   "display_name": "Jane Doe",
   "first_name": "Jane",
   "last_name": "Doe",
@@ -151,82 +156,119 @@
 }
 ```
 
-### `GET /v1/authors/{id}/articles`
+### `GET /v1/authors/{slug}/articles`
 
 ```json
-{
-  "items": [],
-  "limit": 20,
-  "offset": 0,
-  "total": 55,
-  "has_more": true
-}
+[]
 ```
 
-- `items`: `ArticleOverview[]`
+- Response: `ArticleOverview[]`
 
 ## Articles
 
 ### `GET /v1/articles`
 
 ```json
+[]
+```
+
+- Response: `ArticleOverview[]`
+
+### `GET /v1/search` (Legacy Search Card Shape)
+
+```json
+[
+  {
+    "id": 456,
+    "title": "New CMS Launch",
+    "authors": [
+      {
+        "id": 123,
+        "name": "Jane Doe",
+        "slug": "jane-doe"
+      }
+    ],
+    "published_date": "2026-03-11T18:25:43Z",
+    "categories": [
+      {
+        "name": "Opinion",
+        "slug": "opinion"
+      }
+    ],
+    "excerpt": "Short summary text",
+    "slug": "new-cms-launch",
+    "status": "published",
+    "comment_status": "open",
+    "featured_image": "https://www.thetriangle.org/wp-content/uploads/2026/03/example.jpg",
+    "is_featured": false
+  }
+]
+```
+
+### `GET /v1/articles/{slug}` (Legacy Frontend Shape)
+
+```json
 {
-  "items": [],
-  "limit": 20,
-  "offset": 0,
-  "total": 85,
-  "has_more": true
+  "id": 456,
+  "title": "New CMS Launch",
+  "slug": "new-cms-launch",
+  "content": "<p>Article body</p>",
+  "excerpt": "Short summary text",
+  "comment_status": "open",
+  "is_featured": false,
+  "status": "published",
+  "featured_image": "https://www.thetriangle.org/wp-content/uploads/2026/03/example.jpg",
+  "categories": [
+    {
+      "name": "Opinion",
+      "slug": "opinion"
+    }
+  ],
+  "authors": [
+    {
+      "id": 123,
+      "name": "Jane Doe",
+      "slug": "jane-doe"
+    }
+  ],
+  "seo": {
+    "seo_title": "",
+    "meta_description": "",
+    "focus_keyword": "",
+    "canonical_url": "",
+    "tags": [
+      {
+        "name": "News",
+        "slug": "news"
+      }
+    ]
+  },
+  "related": [],
+  "published_date": "2026-03-11T18:25:43Z"
 }
 ```
 
-- `items`: `ArticleOverview[]`
+- This endpoint intentionally returns a legacy compatibility shape for the current frontend.
+- `featured_image` is the normalized public URL form of the stored `photo_url`.
+- `categories` is derived from the WETL article `categories` field.
+- `seo.tags` is derived from the WETL article `tags` field.
+- `published_date` is omitted for draft/unpublished articles.
 
 ### `GET /v1/sections/{section_slug}/articles`
 
 ```json
-{
-  "section": {
-    "slug": "news",
-    "name": "News"
-  },
-  "subsections": [
-    {
-      "slug": "local",
-      "name": "Local"
-    },
-    {
-      "slug": "world",
-      "name": "World"
-    }
-  ],
-  "articles": {
-    "items": [],
-    "limit": 20,
-    "offset": 0,
-    "total": 85,
-    "has_more": true
-  }
-}
+[]
 ```
+
+- Response: `ArticleOverview[]`
 
 ### `GET /v1/subsections/{subsection_slug}/articles`
 
 ```json
-{
-  "subsection": {
-    "slug": "lovetriangle",
-    "name": "Love Triangle",
-    "section_slug": "columns"
-  },
-  "articles": {
-    "items": [],
-    "limit": 20,
-    "offset": 0,
-    "total": 23,
-    "has_more": true
-  }
-}
+[]
 ```
+
+- Response: `ArticleOverview[]`
 
 ## Media
 
