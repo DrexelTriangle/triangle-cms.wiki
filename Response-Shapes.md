@@ -181,7 +181,18 @@ Notes:
     "name": "News",
     "canonical_title": "News"
   },
-  "subsections": [],
+  "subsections": [
+    {
+      "slug": "academic-transformation",
+      "name": "Academic Transformation",
+      "canonical_title": "Academic Transformation"
+    },
+    {
+      "slug": "politics",
+      "name": "Politics",
+      "canonical_title": "Politics"
+    }
+  ],
   "articles": [],
   "pagination": {
     "page": 1,
@@ -192,6 +203,10 @@ Notes:
   }
 }
 ```
+
+Notes:
+- `subsections` is populated from `site_taxonomy` where `kind='subsection'` and `parent_slug=<section_slug>`.
+- Order is stable by taxonomy insertion id.
 
 ### `GET /v1/subsections/{subsection_slug}/articles`
 

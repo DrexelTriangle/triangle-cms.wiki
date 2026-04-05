@@ -101,7 +101,8 @@
     - `published_date`, `creation_date`
     - `sort_by`, `sort_direction`
     - `limit`, `offset`, `page`, `excerpt_words`
-  - Response: object with `section`, `subsections` (currently empty list), `articles`, `pagination`.
+  - Response: object with `section`, `subsections`, `articles`, `pagination`.
+  - `subsections` entries include `slug`, `name`, and `canonical_title` sourced from `site_taxonomy`.
 
 - `GET /v1/subsections/{subsection_slug}/articles`
   - Query params:
