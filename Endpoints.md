@@ -1,188 +1,135 @@
 # V1 Endpoints
 
+## Status/Utility
+
+- `GET /users`
+  - Returns a static JSON health-style response used by placeholder routes.
+
 ## Conventions
 
-- Pagination applies to all list endpoints unless noted:
-  - Query: `limit`, `offset`
-  - Response: `items`, `limit`, `offset`, `total`, `has_more`
-- Taxonomy slugs must match [Site Taxonomy](Site-Taxonomy).
+- Slug params (`{slug}`, `author_slug`, `section_slug`, `subsection_slug`) must be canonical lowercase slug format.
 - Invalid `section_slug` or `subsection_slug` returns `400 Bad Request`.
-- Author API paths are slug-first (`/v1/authors/{slug}`); numeric author IDs are internal.
-
-## Homepage
-
-- `GET /v1/homepage` returns homepage buckets.
-  - Sorting rule for all buckets:
-    - primary: `published_date DESC`
-    - secondary: `is_featured DESC`
-  - Bucket sizing:
-    - `new`: 13 stories
-    - `developing_stories`: 5 stories
-    - `columns`: 5 stories (parent section = `columns`)
-    - `major_sections`: each section gets 5 stories
+- Section aliases accepted in section-scoped article routes:
+  - `candp` -> `comics-puzzles`
+  - `comics` -> `comics-puzzles`
+  - `comics-and-puzzles` -> `comics-puzzles`
+- List endpoints in articles support:
+  - `limit`, `offset`, `page`
+  - `excerpt_words` (applies excerpt truncation in list responses)
+- Date filters use lower-bound comparisons and accept `RFC3339`, `YYYY-MM-DD HH:MM:SS`, or `YYYY-MM-DD`.
 
 ## Authors
 
-- `GET /v1/authors` returns paginated authors
-  - Query params
-    - `limit: int`
-    - `offset: int`
-    - `sort_by: string` — one of `display_name`, `created_at`, `updated_at`
-    - `sort_direction: string` — `asc`, `desc`
-    - `article_id: int` — optional author filter by article
+- `GET /v1/authors`
+  - Query params:
+    - `limit`, `offset`
+    - `sort_by` (currently supported: `display_name`)
+    - `sort_direction` (`asc`, `desc`)
+    - `article_id`
+  - Response: `AuthorOverview[]` (array, not paginated envelope)
 
-- `POST /v1/authors` create author
-  - Body (`AuthorInput`)
-    - `display_name: string`
-    - `slug?: string`
-    - `first_name?: string`
-    - `last_name?: string`
-    - `email?: string`
+- `POST /v1/authors`
+  - Body: `AuthorInput`
+  - Notes:
+    - `slug` is required by the handler and must be canonical.
+  - Response: `201 Created` (no body)
 
-- `GET /v1/authors/{slug}` get author by slug
-- `PUT /v1/authors/{slug}` replace author
-- `PATCH /v1/authors/{slug}` partial update author
-- `DELETE /v1/authors/{slug}` delete author
+- `GET /v1/authors/{slug}` -> `Author`
+- `PUT /v1/authors/{slug}` -> `204 No Content`
+- `PATCH /v1/authors/{slug}` -> `204 No Content`
+- `DELETE /v1/authors/{slug}` -> `204 No Content`
 
-- `GET /v1/authors/{slug}/articles` articles by author (`ArticleOverview[]`)
-  - Query params
-    - `limit: int`
-    - `offset: int`
-    - `categories: string[]`
-    - `sort_by: string` — one of `title`, `slug`, `creation_date`, `published_date`, `status`, `comment_status`
-    - `sort_direction: string` — `asc`, `desc`
-    - `status: string` — `draft`, `published`
-    - `published_date?: string` — RFC3339 lower bound filter
-    - `creation_date?: string` — RFC3339 lower bound filter
+- `GET /v1/authors/{slug}/articles`
+  - Query params:
+    - `section_slug`, `subsection_slug`
+    - `status` (`draft`, `published`)
+    - `title`, `slug`
+    - `published_date`, `creation_date`
+    - `sort_by` (`title`, `slug`, `creation_date`, `published_date`, `status`, `comment_status`)
+    - `sort_direction` (`asc`, `desc`)
+    - `limit`, `offset`, `page`, `excerpt_words`
+  - Response: object with `author`, `articles`, and `pagination`.
 
 ## Articles
 
-- `GET /v1/articles` returns articles (`ArticleOverview[]`)
-  - Query params
-    - `limit: int`
-    - `offset: int`
-    - `categories: string[]`
-    - `sort_by: string` — one of `title`, `slug`, `creation_date`, `published_date`, `status`, `comment_status`
-    - `sort_direction: string` — `asc`, `desc`
-    - `author_slug: string`
-    - `status: string` — `draft`, `published`
-    - `published_date?: string` — RFC3339 lower bound filter
-    - `creation_date?: string` — RFC3339 lower bound filter
+- `GET /v1/articles`
+  - Query params:
+    - `author_slug`
+    - `section_slug`, `subsection_slug`
+    - `status` (`draft`, `published`)
+    - `title`, `slug`
+    - `published_date`, `creation_date`
+    - `sort_by` (`title`, `slug`, `creation_date`, `published_date`, `status`, `comment_status`)
+    - `sort_direction` (`asc`, `desc`)
+    - `limit`, `offset`, `page`, `excerpt_words`
+  - Response: object with `articles` and `pagination`.
 
-- `GET /v1/search` returns article search results (legacy frontend-compatible list)
-  - Query params
-    - `q: string` — search term matched against article `title`, `text` (body), and `tags` using SQL `LIKE`
-    - `limit?: int` — defaults to `20`
-    - `offset?: int` — defaults to `0`
-  - Notes
-    - returns only published articles (`pub_date IS NOT NULL`)
-    - response items follow the legacy card shape (`featured_image`, `authors[].name`)
+- `GET /v1/search`
+  - Query params:
+    - `q` (required; empty returns `[]`)
+    - `limit` (default `20`)
+    - `offset` (default `0`)
+  - Response: legacy card list shape used by frontend compatibility path.
 
-- `GET /v1/articles/{slug}` get article object by slug
-  - Returns a legacy frontend-compatible shape (not the same as `ArticleOverview`):
-    - `featured_image` instead of `photo_url`
-    - `authors` as `{ id, name, slug }[]`
-    - `categories` as `{ name, slug }[]` (from WETL article `categories`)
-    - `seo.tags` as `{ name, slug }[]` (from WETL article `tags`)
-    - includes `related` (currently an empty array)
-    - `published_date` is omitted when the article is a draft
-- `POST /v1/articles` create article
-  - Body (`ArticleInput`)
-    - `title: string`
-    - `content: string`
-    - `categories: string[]`
-    - `photo_url: string`
-    - `is_featured: bool`
-    - `status: string` — `draft`, `published`
-    - `comment_status?: string` — comment system state (for example `open`, `closed`)
-- `PUT /v1/articles/{slug}` replace article by slug
-  - Body (`Article`)
-    - includes both `status` and `comment_status` as separate fields
-- `PATCH /v1/articles/{slug}` update article by slug
-  - Body (`ArticlePatch`)
-    - `status?: string` — `draft` or `published` (publishing state)
-    - `comment_status?: string` — comment system state (for example `open`, `closed`)
-- `DELETE /v1/articles/{slug}` delete article by slug
+- `GET /v1/articles/{slug}`
+  - Response: legacy frontend-compatible article shape.
+  - Includes `related` (up to 3 nearest-neighbor items when vector search infra is available; otherwise `[]`).
+  - `published_date` is omitted when article is draft/unpublished.
+
+- `POST /v1/articles`
+  - Body: `ArticleInput` (`authors` is `int[]` author IDs).
+  - `slug` is optional; if provided it must be canonical.
+  - Response: `201 Created` (no body)
+
+- `PUT /v1/articles/{slug}`
+  - Body: `Article`
+  - Response: `204 No Content`
+
+- `PATCH /v1/articles/{slug}`
+  - Supported fields:
+    - `title`, `slug`, `excerpt`, `content`, `categories`, `published_date`, `is_featured`, `status`, `comment_status`, `photo_url`
+    - `authors` (`int[]` author IDs)
+  - `status=published` sets publish timestamp to server `now`; `status=draft` clears `pub_date`.
+  - Response: `204 No Content`
+
+- `DELETE /v1/articles/{slug}` -> `204 No Content`
 
 ## Sections / Subsections
 
-- Allowed `section_slug` values:
-  - `news`, `sports`, `opinion`, `columns`, `entertainment`, `comics-puzzles`
-- Allowed `subsection_slug` values:
-  - `academic-transformation`, `politics`, `transit`, `crime-policy-violations`
-  - `mens-basketball`, `womens-basketball`, `big-5`, `philly-sports`, `field-hockey`, `mens-soccer`, `womens-soccer`
-  - `science-tech`, `from-the-editor`
-  - `the-love-triangle`, `tri-this-sweet-treat`
-  - `movies`, `music`, `happening-in-philly`, `cooking`, `books`, `gaming`, `listicles`
-  - `political-cartoons`, `crossword`, `sudoku`
+- `GET /v1/sections/{section_slug}/articles`
+  - Query params:
+    - `author_slug`, `subsection_slug`
+    - `status`, `title`, `slug`
+    - `published_date`, `creation_date`
+    - `sort_by`, `sort_direction`
+    - `limit`, `offset`, `page`, `excerpt_words`
+  - Response: object with `section`, `subsections` (currently empty list), `articles`, `pagination`.
 
-- `GET /v1/sections/{section_slug}/articles` section feed (`ArticleOverview[]`)
-  - Includes articles from all subsections under the section.
-  - Query params
-    - `limit: int`
-    - `offset: int`
-    - `author_slug?: string`
-    - `status?: string` — `draft`, `published`
-    - `published_date?: string` — RFC3339 lower bound filter
-    - `creation_date?: string` — RFC3339 lower bound filter
-    - `sort_by?: string` — one of `title`, `slug`, `creation_date`, `published_date`, `status`, `comment_status`
-    - `sort_direction?: string` — `asc`, `desc`
+- `GET /v1/subsections/{subsection_slug}/articles`
+  - Query params:
+    - `author_slug`, optional `section_slug`
+    - `status`, `title`, `slug`
+    - `published_date`, `creation_date`
+    - `sort_by`, `sort_direction`
+    - `limit`, `offset`, `page`, `excerpt_words`
+  - Notes:
+    - If `section_slug` is omitted, section is inferred from subsection.
+    - If provided and mismatched, returns `400`.
+  - Response: object with `section`, `subsection`, `articles`, `pagination`.
 
-- `GET /v1/subsections/{subsection_slug}/articles` subsection feed (`ArticleOverview[]`)
-  - Query params
-    - `limit: int`
-    - `offset: int`
-    - `author_slug?: string`
-    - `status?: string` — `draft`, `published`
-    - `published_date?: string` — RFC3339 lower bound filter
-    - `creation_date?: string` — RFC3339 lower bound filter
-    - `sort_by?: string` — one of `title`, `slug`, `creation_date`, `published_date`, `status`, `comment_status`
-    - `sort_direction?: string` — `asc`, `desc`
+## Media (Current State)
 
-## Media
+Routes exist but are currently placeholders wired to `GET /users` style response body:
 
-- `GET /v1/media` returns a paginated list of media assets
-  - Query params
-    - `limit: int`
-    - `offset: int`
-    - `query: string` (search by filename)
-    - `mime_type: string` (example: `image/jpeg`)
-    - `sort_by: string` — one of `file_name`, `created_at`, `updated_at`, `size_bytes`
-    - `sort_direction: string` — `asc`, `desc`
-  - Response item shape: `MediaOverview`
+- `GET /v1/media`
+- `POST /v1/media`
+- `GET /v1/media/{id}`
+- `PUT /v1/media/{id}`
+- `PATCH /v1/media/{id}`
+- `DELETE /v1/media/{id}`
+- `GET /v1/media/gallery`
 
-- `POST /v1/media` create media metadata record
-  - Body (`MediaInput`)
-    - `file_name: string`
-    - `url: string`
-    - `mime_type: string`
-    - `alt_text?: string`
-    - `caption?: string`
-  - Response shape: `Media`
+## Homepage (Current State)
 
-- `GET /v1/media/{id}` get media asset
-  - Response shape: `Media`
-
-- `PUT /v1/media/{id}` replace media metadata
-  - Body: same as `MediaInput`
-  - Response shape: `Media`
-
-- `PATCH /v1/media/{id}` partial update media metadata
-  - Body (`MediaPatch`)
-    - `file_name?: string`
-    - `alt_text?: string`
-    - `caption?: string`
-  - Response shape: `Media`
-
-- `DELETE /v1/media/{id}` delete media asset
-  - Response: `204 No Content`
-
-- `GET /v1/media/gallery` frontend gallery endpoint
-  - Query params
-    - `limit: int`
-    - `offset: int`
-    - `query?: string`
-    - `mime_type?: string`
-    - `sort_by?: string` — one of `file_name`, `created_at`, `updated_at`, `size_bytes`
-    - `sort_direction?: string` — `asc`, `desc`
-  - Returns lightweight gallery cards (shape aligned to `MediaOverview`) optimized for UI grids.
+- `GET /v1/homepage`
+  - Route exists but currently returns the same placeholder payload as `GET /users`.

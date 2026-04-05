@@ -56,38 +56,23 @@
 - `crossword`
 - `sudoku`
 
+## Supported Section Aliases
+
+Accepted in `section_slug` query/path handling:
+
+- `candp` -> `comics-puzzles`
+- `comics` -> `comics-puzzles`
+- `comics-and-puzzles` -> `comics-puzzles`
+
 ## Special Editions
 
 - `welcome-week`
 - `the-rectangle`
 - `100-year-anniversary`
 
-## Suggested API Usage
+## API Usage
 
 - `GET /v1/sections/{section_slug}/articles`
 - `GET /v1/subsections/{subsection_slug}/articles`
-- `GET /v1/navigation` returns full taxonomy for frontend menus.
 
-### Example `GET /v1/navigation` response
-
-```json
-{
-  "utility_pages": [
-    { "slug": "about", "label": "About" },
-    { "slug": "contact-us", "label": "Contact Us" }
-  ],
-  "sections": [
-    {
-      "slug": "news",
-      "label": "News",
-      "subsections": [
-        { "slug": "academic-transformation", "label": "Academic Transformation" },
-        { "slug": "politics", "label": "Politics" }
-      ]
-    }
-  ],
-  "special_editions": [
-    { "slug": "welcome-week", "label": "Welcome Week" }
-  ]
-}
-```
+Note: `GET /v1/navigation` is not currently implemented in `routes.go`.
