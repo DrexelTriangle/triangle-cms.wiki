@@ -9,10 +9,8 @@
 
 - Slug params (`{slug}`, `author_slug`, `section_slug`, `subsection_slug`) must be canonical lowercase slug format.
 - Invalid `section_slug` or `subsection_slug` returns `400 Bad Request`.
-- Section aliases accepted in section-scoped article routes:
-  - `candp` -> `comics-puzzles`
-  - `comics` -> `comics-puzzles`
-  - `comics-and-puzzles` -> `comics-puzzles`
+- Section aliases are not supported by the API.
+- Use canonical slugs only (for example, `comics-puzzles`).
 - List endpoints in articles support:
   - `limit`, `offset`, `page`
   - `excerpt_words` (applies excerpt truncation in list responses)

@@ -56,13 +56,11 @@
 - `crossword`
 - `sudoku`
 
-## Supported Section Aliases
+## Section Slug Rules
 
-Accepted in `section_slug` query/path handling:
+`section_slug` must be the canonical section slug.
 
-- `candp` -> `comics-puzzles`
-- `comics` -> `comics-puzzles`
-- `comics-and-puzzles` -> `comics-puzzles`
+- Example: use `comics-puzzles` (not `candp`, `comics`, or `comics-and-puzzles`).
 
 ## Special Editions
 
