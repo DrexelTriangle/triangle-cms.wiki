@@ -128,7 +128,19 @@ Routes exist but are currently placeholders wired to `GET /users` style response
 - `DELETE /v1/media/{id}`
 - `GET /v1/media/gallery`
 
-## Homepage (Current State)
+## Homepage
 
 - `GET /v1/homepage`
-  - Route exists but currently returns the same placeholder payload as `GET /users`.
+  - Query params:
+    - `offset`, `excerpt_words`
+    - `page`, `limit` (accepted for offset calculation compatibility; section item counts remain fixed)
+  - Response: object keyed by homepage section:
+    - `news`
+    - `opinion`
+    - `sports`
+    - `entertainment`
+    - `candp` (maps from section slug `comics-puzzles`)
+    - `columns`
+    - `developingstories` (currently hardcoded)
+  - Per-section item limits are fixed in the handler:
+    - `news=13`, `opinion=5`, `sports=6`, `entertainment=8`, `candp=6`, `columns=5`

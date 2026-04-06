@@ -2,7 +2,7 @@
 
 ## Utility/Placeholder Shape
 
-Used by `GET /users` and currently by placeholder `media`/`homepage` routes.
+Used by `GET /users` and currently by placeholder `media` routes.
 
 ```json
 {
@@ -233,6 +233,42 @@ Notes:
 }
 ```
 
-## Media/Homepage Current State
+## Homepage
 
-`/v1/media*` and `/v1/homepage` are currently placeholder endpoints returning the utility shape at the top of this page.
+### `GET /v1/homepage`
+
+```json
+{
+  "news": [],
+  "opinion": [],
+  "sports": [],
+  "entertainment": [],
+  "candp": [],
+  "columns": [],
+  "developingstories": [
+    {
+      "slug": "questions-arise-over-academy-of-natural-sciences",
+      "link": "questions-arise-over-academy-of-natural-sciences",
+      "title": "Questions arise over Academy of Natural Sciences",
+      "excerpt": "Administration is tight-lipped as a petition is circulating...",
+      "show_in_news": false,
+      "label": [
+        {
+          "id": 23671,
+          "name": "Academy of Natural Sciences",
+          "slug": "academy-of-natural-sciences"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Notes:
+- Values use the same list-card article item shape as other list endpoints.
+- `developingstories` is currently hardcoded in the handler.
+- Section limits are fixed in the handler: `news=13`, `opinion=5`, `sports=6`, `entertainment=8`, `candp=6`, `columns=5`.
+
+## Media Current State
+
+`/v1/media*` endpoints are currently placeholders returning the utility shape at the top of this page.
